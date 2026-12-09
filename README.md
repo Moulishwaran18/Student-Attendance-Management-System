@@ -1,6 +1,6 @@
 # Student Attendance Management System
 
-A beginner-friendly console-based **Student Attendance Management System** built using **Core Java**. It demonstrates Object-Oriented Programming (OOP), Java Collections (`ArrayList` and `HashMap`), `LocalDate` handling, `Scanner` console input, and input validation without any external libraries or frameworks.
+A beginner-friendly **Student Attendance Management System** featuring a console application built with **Core Java** and a separate **MySQL 8.0+** SQL database implementation. The Java application demonstrates Object-Oriented Programming (OOP), Java Collections (`ArrayList` and `HashMap`), `LocalDate` handling, `Scanner` console input, and input validation without any external libraries or frameworks.
 
 ## Features
 
@@ -28,6 +28,8 @@ Student attendance management System/
 │   ├── AttendanceManager.java  # Manages the ArrayList of students and attendance operations
 │   ├── InputHelper.java        # Scanner wrapper for reading and validating console input
 │   └── Main.java               # Console menu and application entry point
+├── SQL/
+│   └── attendance_management.sql  # Standalone MySQL 8.0+ database schema, sample data, and queries
 └── README.md                   # Project documentation
 ```
 
@@ -67,4 +69,49 @@ Open a terminal in the project root directory (`Student attendance management Sy
 4. Choose **6** to view `S101`'s attendance percentage.
 5. Choose **2** to view all students in a summary table.
 6. Choose **7** to exit.
+
+---
+
+## SQL Database Implementation (MySQL 8.0+)
+
+Alongside the Core Java console application, this project includes a standalone SQL module in [SQL/attendance_management.sql](SQL/attendance_management.sql) designed for **MySQL 8.0 and above**. It operates independently and does not modify or depend on the Java source code.
+
+### Database Schema
+
+- **`Students` Table**
+  - `student_id` (`VARCHAR(20)`, `PRIMARY KEY`) — Unique identifier for each student (e.g., `S101`)
+  - `student_name` (`VARCHAR(100)`, `NOT NULL`) — Full name of the student
+- **`Attendance` Table**
+  - `attendance_id` (`INT AUTO_INCREMENT`, `PRIMARY KEY`) — Unique record ID
+  - `student_id` (`VARCHAR(20)`, `FOREIGN KEY`) — References `Students(student_id)` with `ON DELETE CASCADE` and `ON UPDATE CASCADE`
+  - `attendance_date` (`DATE`, `NOT NULL`) — Date of the class session
+  - `status` (`ENUM('Present', 'Absent')`, `NOT NULL`) — Attendance status
+  - `uq_student_date` (`UNIQUE (student_id, attendance_date)`) — Prevents duplicate attendance records for the same student on the same date
+
+### Included SQL Operations & Queries
+
+The script includes sample `INSERT` data and commented examples covering:
+- **DDL & DML:** `CREATE DATABASE`, `CREATE TABLE`, `INSERT`, `SELECT`, `UPDATE`, and `DELETE`
+- **Student & Attendance Lookups:** Display all students, search by `student_id`, view complete or per-student attendance history, and filter `Present` / `Absent` students using `WHERE` and `INNER JOIN` / `LEFT JOIN`
+- **Aggregations & Analytics:** Count total present and absent days (`COUNT`, `GROUP BY`), calculate individual attendance percentages (`AVG`), identify students below `75%` attendance (`HAVING`), and sort results (`ORDER BY`)
+
+### How to Run the SQL Script
+
+#### Option 1: MySQL Command-Line Client
+
+```bash
+mysql -u your_username -p < SQL/attendance_management.sql
+```
+
+Or inside an interactive `mysql>` session:
+
+```sql
+SOURCE SQL/attendance_management.sql;
+```
+
+#### Option 2: MySQL Workbench
+
+1. Open **MySQL Workbench** and connect to your MySQL 8.0+ server.
+2. Go to **File > Open SQL Script...** and select `SQL/attendance_management.sql`.
+3. Click the **Execute** (lightning bolt) icon to create the `student_attendance_db` database, populate sample records, and run all queries.
 
